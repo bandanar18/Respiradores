@@ -4,18 +4,6 @@
     const pages = window.VICUNA_PAGES || [];
     const normalize = text => text.toLocaleLowerCase().normalize('NFKD').replace(/\p{M}/gu, '');
 
-    const mobileMenu = document.querySelector('#mob-menu');
-    const regions = document.querySelector('.header-wrapper-mobile .landings-menu');
-    const regionToggle = regions?.parentElement.querySelector('.wpml-ls-item-toggle');
-    if (mobileMenu && regionToggle && document.querySelector('.vicuna-idiomas')) {
-        const details = document.createElement('details');
-        details.className = 'vicuna-mobile-regions';
-        const summary = document.createElement('summary');
-        summary.textContent = regionToggle.textContent.trim();
-        details.append(summary, ...[...regions.querySelectorAll('a[href]')].map(link => link.cloneNode(true)));
-        mobileMenu.prepend(details);
-    }
-
     const banner = document.querySelector('.vicuna-mobile-banner');
     if (banner) {
         const track = banner.querySelector('.vicuna-mobile-banner__track');
@@ -29,6 +17,33 @@
             });
         });
     }
+
+    const tableLabel = {
+        es: 'Tabla con desplazamiento horizontal',
+        en: 'Horizontally scrollable table',
+        fr: 'Tableau à défilement horizontal',
+    };
+    const tableLanguage = document.documentElement.lang.split('-')[0];
+    document.querySelectorAll('main table').forEach(table => {
+        const wrapper = document.createElement('div');
+        wrapper.className = 'vicuna-table-scroll';
+        table.before(wrapper);
+        wrapper.append(table);
+        const update = () => {
+            if (wrapper.scrollWidth > wrapper.clientWidth) {
+                wrapper.tabIndex = 0;
+                wrapper.setAttribute('role', 'region');
+                wrapper.setAttribute('aria-label', tableLabel[tableLanguage] || tableLabel.en);
+            } else {
+                wrapper.removeAttribute('tabindex');
+                wrapper.removeAttribute('role');
+                wrapper.removeAttribute('aria-label');
+            }
+        };
+        const observer = new ResizeObserver(update);
+        observer.observe(wrapper);
+        observer.observe(table);
+    });
 
     document.querySelectorAll('[data-formulario-local]').forEach(form => {
         form.addEventListener('submit', event => event.preventDefault());

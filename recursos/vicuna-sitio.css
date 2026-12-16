@@ -124,30 +124,18 @@
     display: none;
 }
 
+.vicuna-table-scroll {
+    max-width: 100%;
+    overflow-x: auto;
+}
+
+.vicuna-table-scroll:focus-visible {
+    outline-offset: -2px;
+}
+
 @media (max-width: 1199px) {
     .vicuna-idiomas ~ .js-animsition .header-wrapper-mobile .col > div:has(> .wpml-ls-legacy-dropdown) {
         display: none;
-    }
-
-    #mob-menu :is(.vicuna-mobile-regions, .sidr-class-vicuna-mobile-regions) {
-        padding: 2.75rem 1.25rem 0;
-        color: var(--vicuna-ink);
-    }
-
-    #mob-menu :is(.vicuna-mobile-regions, .sidr-class-vicuna-mobile-regions) summary {
-        cursor: pointer;
-        padding: 0.75rem 0;
-        font-weight: 600;
-    }
-
-    #mob-menu :is(.vicuna-mobile-regions, .sidr-class-vicuna-mobile-regions) a {
-        display: block;
-        padding: 0.5rem 1rem;
-        color: var(--vicuna-ink);
-    }
-
-    #mob-menu :is(.vicuna-mobile-regions, .sidr-class-vicuna-mobile-regions) ~ nav > ul {
-        padding-top: 0;
     }
 
     .left-block-ca.col:has(.vicuna-mobile-banner) {
