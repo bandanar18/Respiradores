@@ -119,3 +119,135 @@
     background: #f5f4ef;
     color: var(--vicuna-ink);
 }
+
+.vicuna-mobile-banner {
+    display: none;
+}
+
+@media (max-width: 1199px) {
+    .vicuna-idiomas ~ .js-animsition .header-wrapper-mobile .col > div:has(> .wpml-ls-legacy-dropdown) {
+        display: none;
+    }
+
+    #mob-menu :is(.vicuna-mobile-regions, .sidr-class-vicuna-mobile-regions) {
+        padding: 2.75rem 1.25rem 0;
+        color: var(--vicuna-ink);
+    }
+
+    #mob-menu :is(.vicuna-mobile-regions, .sidr-class-vicuna-mobile-regions) summary {
+        cursor: pointer;
+        padding: 0.75rem 0;
+        font-weight: 600;
+    }
+
+    #mob-menu :is(.vicuna-mobile-regions, .sidr-class-vicuna-mobile-regions) a {
+        display: block;
+        padding: 0.5rem 1rem;
+        color: var(--vicuna-ink);
+    }
+
+    #mob-menu :is(.vicuna-mobile-regions, .sidr-class-vicuna-mobile-regions) ~ nav > ul {
+        padding-top: 0;
+    }
+
+    .left-block-ca.col:has(.vicuna-mobile-banner) {
+        padding: 0 !important;
+    }
+
+    .left-block-ca:has(.vicuna-mobile-banner) #rev_slider_104_1_wrapper,
+    .left-block-ca:has(.vicuna-mobile-banner) .rs-p-wp-fix {
+        display: none !important;
+    }
+
+    .vicuna-mobile-banner {
+        display: block;
+        position: relative;
+        background: var(--vicuna-ink);
+        color: #fff;
+    }
+
+    .vicuna-mobile-banner__track {
+        display: grid;
+        grid-auto-flow: column;
+        grid-auto-columns: 100%;
+        overflow-x: auto;
+        overscroll-behavior-x: contain;
+        scroll-snap-type: x mandatory;
+        scrollbar-width: none;
+    }
+
+    .vicuna-mobile-banner__slide {
+        display: grid;
+        position: relative;
+        align-items: end;
+        min-width: 0;
+        min-height: clamp(350px, 65vw, 480px);
+        padding: 2rem clamp(1.25rem, 5vw, 3rem) 4.75rem;
+        scroll-snap-align: start;
+        isolation: isolate;
+    }
+
+    .vicuna-mobile-banner__slide img,
+    .vicuna-mobile-banner__slide::before {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+    }
+
+    .vicuna-mobile-banner__slide img {
+        z-index: -2;
+        object-fit: cover;
+    }
+
+    .vicuna-mobile-banner__slide::before {
+        content: '';
+        z-index: -1;
+        background: linear-gradient(180deg, rgb(0 0 0 / 15%), rgb(0 0 0 / 86%));
+    }
+
+    .vicuna-mobile-banner__title {
+        max-width: 32ch;
+        margin: 0 0 1rem;
+        color: inherit;
+        font-size: clamp(1.375rem, 4.5vw, 2.25rem);
+        font-weight: 700;
+        line-height: 1.25;
+        overflow-wrap: anywhere;
+    }
+
+    .vicuna-mobile-banner__subtitle {
+        max-width: 42ch;
+        margin: 0 0 0.5rem;
+        font-size: 0.875rem;
+        font-weight: 600;
+        line-height: 1.4;
+    }
+
+    .vicuna-mobile-banner__slide a {
+        display: inline-block;
+        padding: 0.7rem 1rem;
+        border: 1px solid var(--vicuna-yellow);
+        color: var(--vicuna-ink);
+        background: var(--vicuna-yellow);
+        font-weight: 600;
+    }
+
+    .vicuna-mobile-banner__controls {
+        position: absolute;
+        right: clamp(1.25rem, 5vw, 3rem);
+        bottom: 1rem;
+        display: flex;
+        gap: 0.5rem;
+    }
+
+    .vicuna-mobile-banner__controls button {
+        width: 44px;
+        height: 44px;
+        padding: 0;
+        border: 1px solid #fff;
+        color: #fff;
+        background: var(--vicuna-ink);
+        font-size: 1.25rem;
+    }
+}

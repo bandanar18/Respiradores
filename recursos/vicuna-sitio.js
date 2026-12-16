@@ -4,6 +4,32 @@
     const pages = window.VICUNA_PAGES || [];
     const normalize = text => text.toLocaleLowerCase().normalize('NFKD').replace(/\p{M}/gu, '');
 
+    const mobileMenu = document.querySelector('#mob-menu');
+    const regions = document.querySelector('.header-wrapper-mobile .landings-menu');
+    const regionToggle = regions?.parentElement.querySelector('.wpml-ls-item-toggle');
+    if (mobileMenu && regionToggle && document.querySelector('.vicuna-idiomas')) {
+        const details = document.createElement('details');
+        details.className = 'vicuna-mobile-regions';
+        const summary = document.createElement('summary');
+        summary.textContent = regionToggle.textContent.trim();
+        details.append(summary, ...[...regions.querySelectorAll('a[href]')].map(link => link.cloneNode(true)));
+        mobileMenu.prepend(details);
+    }
+
+    const banner = document.querySelector('.vicuna-mobile-banner');
+    if (banner) {
+        const track = banner.querySelector('.vicuna-mobile-banner__track');
+        const slides = [...track.children];
+        banner.querySelectorAll('button[data-slide-step]').forEach(button => {
+            button.addEventListener('click', () => {
+                const current = Math.round(track.scrollLeft / track.clientWidth);
+                const next = (current + Number(button.dataset.slideStep) + slides.length) % slides.length;
+                const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+                track.scrollTo({ left: next * track.clientWidth, behavior: reduceMotion ? 'instant' : 'smooth' });
+            });
+        });
+    }
+
     document.querySelectorAll('[data-formulario-local]').forEach(form => {
         form.addEventListener('submit', event => event.preventDefault());
     });
