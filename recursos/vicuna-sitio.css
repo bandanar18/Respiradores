@@ -1,0 +1,121 @@
+﻿:root {
+    --vicuna-yellow: #ffcd11;
+    --vicuna-ink: #232323;
+    --vicuna-gold-text: #725600;
+}
+
+.vicuna-idiomas {
+    position: relative;
+    z-index: 3;
+    display: flex;
+    align-items: stretch;
+    justify-content: flex-end;
+    gap: 0.25rem;
+    min-height: 34px;
+    padding: 0 clamp(14px, 4vw, 72px);
+    border-bottom: 2px solid var(--vicuna-yellow);
+    background: var(--vicuna-ink);
+    font: 600 0.75rem/1.2 Arial, sans-serif;
+}
+
+.vicuna-idiomas a {
+    align-content: center;
+    padding: 0.5rem 0.7rem;
+    color: #fff;
+}
+
+.vicuna-idiomas a[aria-current="page"],
+.vicuna-idiomas a:hover,
+.vicuna-idiomas a:focus-visible {
+    color: var(--vicuna-ink);
+    background: var(--vicuna-yellow);
+}
+
+.logo-container img[src$="/logo.png"],
+.logo-mobile-container img[src$="/logo.png"],
+.subfooter-logo-container img[src$="/logo-claro.png"] {
+    width: 185px;
+    height: auto;
+    max-width: 100%;
+    vertical-align: middle;
+}
+
+.logo-mobile-container img[src$="/logo.png"] {
+    width: 148px;
+}
+
+:focus-visible {
+    outline: 2px solid var(--vicuna-gold-text);
+    outline-offset: 3px;
+}
+
+.aviso-formulario {
+    margin: 0.75em 0;
+    color: var(--vicuna-ink);
+    background: #fff5ce;
+    border-left: 4px solid var(--vicuna-yellow);
+    padding: 0.65em 0.9em;
+}
+
+.resultados-locales {
+    width: min(100% - 2rem, 52rem);
+    max-height: 80vh;
+    overflow: auto;
+    padding: clamp(1rem, 4vw, 2.25rem);
+    border: 0;
+    border-top: 5px solid var(--vicuna-yellow);
+    color: var(--vicuna-ink);
+    background: #fff;
+}
+
+.resultados-locales::backdrop {
+    background: rgb(0 0 0 / 60%);
+}
+
+.resultados-locales h2 {
+    margin: 0 2rem 1rem 0;
+    font-size: 1.4rem;
+}
+
+.resultados-locales button {
+    position: absolute;
+    top: 0.5rem;
+    right: 0.6rem;
+    padding: 0.2rem 0.6rem;
+    background: var(--vicuna-yellow);
+    color: var(--vicuna-ink);
+    font-size: 1.4rem;
+}
+
+.resultados-locales li {
+    padding: 0.3rem 0;
+}
+
+.resultados-locales a {
+    text-decoration: underline;
+    color: var(--vicuna-gold-text);
+}
+
+.vicuna-inicio-local {
+    width: min(100% - 2rem, 76rem);
+    margin: 3rem auto;
+    color: var(--vicuna-ink);
+}
+
+.vicuna-inicio-local ul {
+    list-style: none;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(18rem, 100%), 1fr));
+    gap: 1rem;
+    margin: 1.5rem 0;
+    padding: 0;
+}
+
+.vicuna-inicio-local a {
+    display: block;
+    height: 100%;
+    padding: 1rem;
+    border-left: 4px solid var(--vicuna-yellow);
+    background: #f5f4ef;
+    color: var(--vicuna-ink);
+}

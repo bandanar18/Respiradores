@@ -1,0 +1,10 @@
+				@font-face {
+					font-family: 'montserrat-regular';
+					src: url("103b9ac04d-200702072643Montserrat-regular.woff2") format('woff2'),
+						url("060f4d40b4-200702072643Montserrat-regular.woff") format('woff');
+					   font-display: auto;
+				}
+
+				.montserrat-regular{font-family: 'montserrat-regular' !important;}
+
+		

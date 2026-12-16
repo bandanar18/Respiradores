@@ -1,0 +1,13 @@
+				@font-face {
+					font-family: 'montserra-regular';
+					src: url("103b9ac04d-200702072643Montserrat-regular.woff2") format('woff2'),
+						url("060f4d40b4-200702072643Montserrat-regular.woff") format('woff');
+					   font-display: auto;
+				}
+
+				.montserra-regular{font-family: 'montserra-regular' !important;}
+
+						body, h1, h2, h3, h4, h5, h6, p, blockquote, li, a, #menu-footer-menu-2-column li a, #menu-footer-menu-2-column li span, #menu-footer-menu-3-column li a, #menu-footer-menu-3-column li span, #menu-main-menu li a, #menu-main-menu li span, #menu-menu-1 li a, #menu-menu-1 li span, #menu-menu-for-about li a, #menu-menu-for-about li span, #menu-menu-for-services li a, #menu-menu-for-services li span, #menu-menu-for-ventilation li a, #menu-menu-for-ventilation li span, #menu-services-menu li a, #menu-services-menu li span{
+					font-family: 'montserra-regular' !important;
+				}
+		
